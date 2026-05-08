@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  movie_recommender_team_artemisiv:
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile
+    container_name: movie_recommender_team_artemisiv_app
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8000:8000"
